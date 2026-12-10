@@ -3,7 +3,7 @@
 #define YES 1
 #define NO 0
 
-main()
+int main(void)
 {
 	int c, nl, nw, nc, inword;
 
@@ -13,9 +13,12 @@ main()
 	{
 		++nc;
 		if (c == '\n')
-			++nc; 
-		if (c == ' ' || c == '\n' || c == '\t')
-			inword == NO;
+		{
+			++nl;
+			inword = NO;
+		}
+		if (c == ' ' || c == '\n' || c == '	')
+			inword = NO;
 
 		else if ( inword == NO ) 
 		{

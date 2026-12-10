@@ -3,16 +3,15 @@
 
 int counter; 
 
-int main()
+int main(void)
 {
 	int i;
 	char user_input[] = "Hallo Welt!\n";
 	i = counter = 0; 
 
 	printf("Your enter your text please.\n\n");
-	
-	
-	if (user_input == "NULL")
+
+	if (user_input[0] == '\0')
 	{
 		printf("[-] No user input, pease try once more!");
 		return 1;

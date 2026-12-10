@@ -1,0 +1,24 @@
+# Compiled objects and binaries
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.so
+*.dylib
+*.gch
+
+# Build output directories
+build/
+bin/
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db

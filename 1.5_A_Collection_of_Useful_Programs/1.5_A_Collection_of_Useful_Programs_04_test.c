@@ -1,6 +1,6 @@
 #include <stdio.h> 
 
-main() 
+int main(void)
 {
 	char str[] = "Hallo Welt 	Das ist ein \ntest			te\nst";
 

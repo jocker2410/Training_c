@@ -1,1 +1,46 @@
+name: CI
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile and syntax-check all C sources
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install the compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc
+
+      - name: Report the compiler version
+        run: gcc --version
+
+      - name: Syntax-check every source file
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r file; do
+            echo "::group::${file}"
+            if ! gcc -Wall -Wextra -std=c17 -fsyntax-only "${file}"; then
+              status=1
+            fi
+            echo "::endgroup::"
+          done < <(find . -name '*.c' -not -path './.git/*' | sort)
+          exit "${status}"
+
+      - name: Build and run the first program
+        run: |
+          gcc -Wall -Wextra -std=c17 -o hello 1.1_Getting_Started/hello.c
+          ./hello | tee output.txt
+          grep -q "hello, world" output.txt
