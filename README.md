@@ -1,4 +1,4 @@
-﻿# Training_c
+# Training_c
 
 C-Programmierübungen als Lernmaterial, strukturiert nach Kapiteln des K&R-Trainings. Jedes Verzeichnis enthält ein abgeschlossenes Thema mit den zugehörigen Programmen; der Quellcode ist bewusst schrittweise aufgebaut, damit die Weiterentwicklung des vorherigen Beispiels nachvollziehbar bleibt.
 
